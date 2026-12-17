@@ -709,3 +709,11 @@ input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,207,90,.
 .tap-emoji { position: fixed; z-index: 9998; pointer-events: none; font-size: 22px; transform: translate(-50%, -50%); animation: burst 1.05s ease-out forwards; }
 @keyframes burst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.4); } 100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(40deg); } }
 .fame-sheep { cursor: pointer; }
+
+/* معاينة نقاط لوحة الشرف جوه الماتش */
+.live-pts { display: inline-block; white-space: nowrap; font-family: var(--num); font-weight: 800; font-size: 11px; padding: 1px 7px; border-radius: 99px; line-height: 1.6; }
+.live-pts::before { content: "🏆 "; font-size: 9px; }
+.live-pts.lp-up { color: var(--gold); background: rgba(255,207,90,.15); border: 1px solid rgba(255,207,90,.35); }
+.live-pts.lp-down { color: #ff8a9e; background: rgba(255,77,109,.14); border: 1px solid rgba(255,77,109,.35); }
+.live-pts.lp-zero { color: var(--muted); background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+.pod .live-pts { margin: 2px auto 4px; }

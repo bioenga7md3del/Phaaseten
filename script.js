@@ -378,12 +378,22 @@ function renderGame() {
     }
     $('roundProgress').innerHTML = prog;
 
+    // نقاط لوحة الشرف لو الماتش خلص دلوقتي (معاينة بس)
+    const livePts = placementPoints(sorted);
+    const ptsBadge = uid => {
+        const v = livePts[uid];
+        if (v === undefined) return '';
+        const txt = (v > 0 ? '+' : v < 0 ? '−' : '') + (Number.isInteger(v) ? Math.abs(v) : Math.abs(v).toFixed(2).replace(/0$/, ''));
+        return `<span class="live-pts ${v > 0 ? 'lp-up' : v < 0 ? 'lp-down' : 'lp-zero'}" dir="ltr" title="نقاط لوحة الشرف لو الماتش خلص دلوقتي">${txt}</span>`;
+    };
+
     // البوديوم
     const pod = $('podium');
     if (n >= 3) {
         const slot = (p, place) => `<div class="pod p${place}" onclick="openScoreSheet('${p.uid}')">
             <div class="pod-avatar">${esc(p.avatar)}<span class="pod-badge">${['', '🦁', '🐯', '🥉'][place]}</span></div>
             <div class="pod-name">${esc(p.name)}</div>
+            ${ptsBadge(p.uid)}
             <div class="pod-block"><b>${p.total}</b><small>${place}</small></div></div>`;
         pod.innerHTML = slot(sorted[1], 2) + slot(sorted[0], 1) + slot(sorted[2], 3);
         pod.hidden = false;
@@ -405,7 +415,7 @@ function renderGame() {
             <div class="row-main">
                 <div class="row-title">${esc(p.name)}${p.uid === currentUser.uid ? ' <span class="tag me">أنت</span>' : ''}</div>
                 <div class="row-sub">${rank ? stableComment(rank, p.uid, r) : ''}</div>
-                <div class="totals"><span class="total"><b>${p.total}</b> مجموع</span>${gap ? `<span class="gap">${gap}</span>` : ''}${hist.length ? `<span class="hist" dir="ltr">${hist.slice(-4).join(' · ')}</span>` : ''}</div>
+                <div class="totals"><span class="total"><b>${p.total}</b> مجموع</span>${ptsBadge(p.uid)}${gap ? `<span class="gap">${gap}</span>` : ''}${hist.length ? `<span class="hist" dir="ltr">${hist.slice(-4).join(' · ')}</span>` : ''}</div>
             </div>
             <div class="round-score ${has ? 'has' : ''} ${canEdit ? 'editable' : ''}">
                 <b>${has ? saved : (canEdit ? '+' : '…')}</b>
